@@ -14,10 +14,10 @@ spills over into humans often but has not yet emerged (i.e., sustained
 human-to-human transmission) is more likely to emerge than one that
 spills over rarely. The answer is no! As they put it in the abstract,
 
-> 1.  the riskiest pathogens can be those that spill over at low,
->     intermediate, or high rates, and 2) as the rate of spillover gets
->     large, the information gained from past spillovers is exactly
->     counterbalanced by the increased number of future spillovers.
+> “1) the riskiest pathogens can be those that spill over at low,
+> intermediate, or high rates, and 2) as the rate of spillover gets
+> large, the information gained from past spillovers is exactly
+> counterbalanced by the increased number of future spillovers.”
 
 While emergence risk need not be increasing with spillover *rate* in the
 frequent-spillover limit, *the window of time* that a pathogen has been
@@ -37,12 +37,12 @@ finally gotten around to doing that!**
 
 As the authors note,
 
-> It is worth acknowledging that despite all the complexities of
+> “It is worth acknowledging that despite all the complexities of
 > biology, a successful \[emergence event\] can be exactly distilled
 > into a simple two-part process. First, a pathogen must spill over into
 > a novel host thereby infecting it, and second, the pathogen must
 > spread sufficiently well as to establish sustained transmission in the
-> novel host population.
+> novel host population.”
 
 This motivates the construction & assumptions of the mathematical model
 they use. Suppose
@@ -285,7 +285,7 @@ considered and thus the relative importance of spillover rate and
 novelty. As we point out in our perspective, the novelty parameter is
 quite challenging to think about already:
 
-> The H5N1 lineage circulating in live bird markets in 2017 was clade
+> “The H5N1 lineage circulating in live bird markets in 2017 was clade
 > 2.3.2.1a \[8\], but the lineage causing massive outbreaks in wild
 > birds, poultry and various mammal species is a sister clade, 2.3.4.4b
 > \[9\]. The analysis of Simony and Kennedy \[6\] would suggest that,
@@ -298,7 +298,7 @@ quite challenging to think about already:
 > shared common ancestor, does the failure of 2.3.2.1a to emerge over
 > the last decade give us confidence that 2.3.4.4b will also fail? Or
 > are these sufficiently different viruses that our past history with
-> 2.3.2.1a is irrelevant?
+> 2.3.2.1a is irrelevant?”
 
 A useful conceptual shift could lie in thinking about viral and host
 traits. If past failures to emerge tell us about trait combinations
