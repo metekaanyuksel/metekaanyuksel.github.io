@@ -7,7 +7,6 @@ categories: musings
 cover:  "/assets/posts/Some-content-Ive-enjoyed-consuming.jpeg"
 ---
 
-
 I would like to start posting on this blog more frequently. Currently
 the only blog post (that is not along the lines of “Hello world”)
 includes some pictures of birds. More of that to come, probably.
@@ -17,8 +16,7 @@ of interest to others.
 
 <img src="/assets/posts/ducks_cdmx.jpeg" alt="Ducks CDMX" width="100%" height="600px">
 
-To start, I thought I could share a few papers that I have recently
-enjoyed reading. Among other pieces of content that I have consumed and
+To start, I thought I could share a few papers that I have recently enjoyed reading, among other pieces of content that I have consumed and
 would like to share.
 
 1.  **Evans, S. (2000). [Kingman’s coalescent as a random metric
@@ -26,8 +24,7 @@ would like to share.
     Here, Evans shows that realizations of the coalescent process, where
     lineages merge pairwise at rate 1 back in time (i.e., find shared
     genetic ancestors), can be understood as a *metric space* with an
-    associated topology. In particular, the coalescent induces induces a
-    random (ultra)metric and, thus, topology on the set of individuals.
+    associated topology. In particular, the coalescent induces a random (ultra)metric and, thus, topology on the set of individuals.
     It turns out that, in this topology, sequences of individuals whose
     pairwise coalescence times are getting closer and closer (i.e.,
     Cauchy sequences of individuals in this space) don’t have limits in
@@ -40,7 +37,7 @@ would like to share.
     technical reasons to care about the completed space, but I find the
     fact the coalescent induces a random metric topology striking on its
     own! And the fact you can characterize features of the space, e.g.,
-    various ways of measuring it’s “dimension” — super cool!
+    various ways of measuring its “dimension” — super cool!
 
 \*The reason is related to my favorite fact about the coalescent: it
 comes down from infinity. Starting with infinitely many individuals that
@@ -51,8 +48,7 @@ for all $t > 0$. (In other words, when we start with infinitely many
 blocks, only finitely few are left after a positive amount of time.)
 This means there is an infinite amount of coalescence in every interval
 $[0,t]$. From these rapid coalescences, one can construct Cauchy
-sequences which have limits at time $t=0$. But there is, in fact, no
-coalesce at $t=0$ itself! Instead, coalescence begins as soon as the
+sequences which have limits at time $t=0$. But there is, in fact, no coalescence at $t=0$ itself! Instead, coalescence begins as soon as the
 clock starts running. As a consequence of the infinitely fast
 coalescence occurring *away from time zero*, sequences of individuals
 whose coalescence times go to zero converge to points which are not in
@@ -68,7 +64,7 @@ the space.
     individuals is highly skewed, multiple-merger coalescents pop out.
     This paper shows that these coalescents are better fit to malaria
     population genomic data in Africa, South Asia, and Southeast Asia.
-    The extent of deviations from binary-merger model appear to vary
+    The extent of deviations from the binary-merger model appear to vary
     with geography, with greater signal of reproductive variance in
     Africa and South Asia. Interestingly, differences in vector density
     and the magnitude of co-infection may explain this pattern.
@@ -111,13 +107,13 @@ the space.
 
 5.  **[This
     profile](https://www.newyorker.com/magazine/2023/09/25/jeremy-o-harris-before-and-after-slave-play)
-    about playwright Jeffery O. Harris.** I had just seen “Slave Play”
+    about playwright Jeremy O. Harris.** I had just seen “Slave Play”
     in Toronto and was eager to learn more about Harris. The profile was
     a really interesting look into his creative process and to the
     controversy around his work. I was particularly moved by Harris’
     time at Yale, which culminated in [“Yell: A Documentary of My Time
     Here”](https://www.nplusonemag.com/issue-38/fiction-drama/yell-a-documentary-of-my-time-here/).
-    I read “Yell” on a flight from Buenos Aries to Toronto and, like
+    I read “Yell” on a flight from Buenos Aires to Toronto and, like
     “Slave Play”, have kept thinking about it for months.
 
 6.  **[This Numberphile
@@ -129,7 +125,7 @@ the space.
     certain sense, the sum of all natural numbers equals $-1/12$. Many
     people took issue with the claims of this video when it came out,
     including friends of mine with whom I excitedly shared the video in
-    high school! But, as the follow up video illustrates, there are
+    high school! But, as the follow-up video illustrates, there are
     multiple senses in which the sum of all natural numbers is
     meaningfully defined as $-1/12$. The rules are for us to decide!
 
@@ -139,18 +135,18 @@ the space.
     circles.** One can write entire books about the methodological flaws
     of this kind of “research”; there is nothing meaningful that can be
     learned from this kind of analysis. At the same time, this kind of
-    application of human genetic data is not nearly surprising as it
-    should be. Many human genetic datasets have gotten into the hands of
+    application of human genetic data is not nearly as surprising as it should be. Many human genetic datasets have gotten into the hands of
     racist freaks and, in the process, the privacy of study participants
-    compromised. One aspect of the story that did surprise me, however,
-    was that investigators who collected the data to study brain
-    development *did not inform the children or their families of how
-    the data was used*. And it doesn’t end there. The final lines of the
-    article were among the most disturbing: “Within weeks of Mr. Trump
-    taking office, the N.I.H. made a little-noticed revision to the
-    guidelines on access to a large genetic database. Its description of
-    what constituted stigmatizing research no longer included any
-    reference to skin color, ancestry and ethnicity.”
+    compromised. An incredibly troubling part of the story is that
+    investigators who collected the data to study brain development *did
+    not inform the children or their families of how the data was used*.
+    The final lines of the article suggest that research ethics will
+    become increasingly compromised and a great deal of work will be
+    needed for repair: “Within weeks of Mr. Trump taking office, the
+    N.I.H. made a little-noticed revision to the guidelines on access to
+    a large genetic database. Its description of what constituted
+    stigmatizing research no longer included any reference to skin
+    color, ancestry and ethnicity.”
 
 8.  **[This blog post](https://scottaaronson.blog/?p=9030) about if AI
     leaves space for human flourishing.**

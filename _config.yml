@@ -5,8 +5,15 @@ plugins:
   - jekyll-sitemap
   - jekyll-paginate-v2
 
-exclude:
+exclude:            # files that are part of the repo but not of the website
   - "/vendor/"
+  - qmd/              # Quarto sources and drafts (the rendered posts live in _posts/)
+  - render-qmds.sh
+  - render-website.sh
+  - README.md
+  - LICENSE.md
+  - Gemfile
+  - Gemfile.lock
 
 # Site settings
 title: Mete Kaan Yuksel
@@ -20,7 +27,7 @@ name: Mete Yuksel
 # and never end with a slash. Set it to a blank value if hosting at the
 # root of your server.
 baseurl: "" # the subpath of your site, e.g. /blog/
-url: "metekaanyuksel.github.io" # the base hostname & protocol for your site
+url: "https://metekaanyuksel.github.io" # the base hostname & protocol for your site
 cover: "/assets/header_image.jpg"
 logo: "/assets/logo.png"
 
@@ -28,7 +35,10 @@ logo: "/assets/logo.png"
 markdown: kramdown
 future: true
 inter_post_navigation: false
-highlightjs_theme: "monokai-sublime"
+highlightjs_theme: "atom-one-light"
+
+kramdown:
+  syntax_highlighter: none
 
 # Pagination Settings
 # https://github.com/sverrirs/jekyll-paginate-v2/blob/master/README-GENERATOR.md#site-configuration
@@ -48,8 +58,6 @@ jekyll-archives:
     category: '/category/:name/'
     tag: '/tag/:name/'
 
-# Google analytics
-# ga_tracking_id: "UA-XXXX-1"
 
 # Category descriptions (for archive pages)
 descriptions:
@@ -97,3 +105,16 @@ protocols:
     os_repo: "https://github.com/metekaanyuksel/metekaanyuksel.github.io"
     os_rcs_type: "git"
     os_src: "git@github.com: metekaanyuksel/metekaanyuksel.github.io.git"
+
+# Email subscriptions (Substack-style box on posts and the Blog page). Make a free account at
+# https://buttondown.com, put your Buttondown username here, and turn on RSS-to-email there
+# with feed https://metekaanyuksel.github.io/feed.xml
+newsletter:
+  buttondown: ""
+
+# Sass: the bundled Bourbon/Neat libraries (in _sass/) predate the Sass module system, so
+# they trigger these deprecation warnings on every build. Silenced so new problems stand out.
+# They become errors only in Dart Sass 2/3; Gemfile.lock pins the current version. The real
+# fix is replacing Bourbon/Neat with plain CSS (they're used for the grid and a few helpers).
+sass:
+  silence_deprecations: [import, global-builtin, slash-div, if-function]

@@ -1,0 +1,43 @@
+# BibTeX entries for the Publications page (fetched from each paper's DOI).
+# Add `{% include bib.html key="..." %}` after a publication to give it a BibTeX button.
+yuksel2026host: |
+  @article{yuksel2026host,
+    title   = {Host jumps need not be common just because spillover is},
+    author  = {Yuksel, Mete and Mideo, Nicole},
+    journal = {PLoS Biology},
+    volume  = {24},
+    number  = {3},
+    pages   = {e3003682},
+    year    = {2026},
+    doi     = {10.1371/journal.pbio.3003682}
+  }
+yuksel2025recombination: |
+  @article{yuksel2025recombination,
+    title   = {Elevated viral recombination in short-lived hosts},
+    author  = {Yuksel, Mete and Yang, Qiqi and Osmond, Matthew M. and Mideo, Nicole},
+    journal = {bioRxiv},
+    year    = {2025},
+    doi     = {10.1101/2025.10.01.679867}
+  }
+keefer2025chinook: |
+  @article{keefer2025chinook,
+    title   = {Assessing the role of juvenile life history diversity and adult translocation on cohort productivity in a {Chinook} salmon population},
+    author  = {Keefer, Matthew L. and Yuksel, Mete K. and Caudill, Christopher C.},
+    journal = {Fisheries},
+    volume  = {51},
+    number  = {7},
+    pages   = {284--297},
+    year    = {2026},
+    doi     = {10.1093/fshmag/vuaf110}
+  }
+yuksel2021vector: |
+  @article{yuksel2021vector,
+    title   = {Vector dynamics influence spatially imperfect genetic interventions against disease},
+    author  = {Yuksel, Mete K. and Remien, Christopher H. and Karki, Bandita and Bull, James J. and Krone, Stephen M.},
+    journal = {Evolution, Medicine, and Public Health},
+    volume  = {9},
+    number  = {1},
+    pages   = {1--10},
+    year    = {2021},
+    doi     = {10.1093/emph/eoaa035}
+  }

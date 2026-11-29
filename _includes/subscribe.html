@@ -1,0 +1,18 @@
+{% comment %}
+  Email subscribe box (Substack-style). Subscribers are held by Buttondown, which emails new
+  posts from /feed.xml. Shown once `newsletter.buttondown` is set in _config.yml; before that it
+  appears only in local previews (jekyll serve), with the button disabled.
+{% endcomment %}
+{% assign bd = site.newsletter.buttondown | default: "" %}
+{% if bd.size > 0 or jekyll.environment == "development" %}
+<section class="subscribe">
+  <p class="subscribe-title">Read new posts over email!</p>
+  <form class="subscribe-form"
+        {% if bd.size > 0 %}action="https://buttondown.com/api/emails/embed-subscribe/{{ bd }}" method="post" target="_blank"{% else %}onsubmit="return false"{% endif %}>
+    <label for="subscribe-email-{{ include.id | default: 'x' }}" class="visually-hidden">Email address</label>
+    <input type="email" name="email" id="subscribe-email-{{ include.id | default: 'x' }}" placeholder="you@example.com" required autocomplete="email">
+    <button type="submit"{% if bd.size == 0 %} disabled title="Set newsletter.buttondown in _config.yml"{% endif %}>Subscribe</button>
+  </form>
+  <p class="subscribe-alt"><a href="{{ "/feed.xml" | prepend: site.baseurl }}">RSS</a></p>
+</section>
+{% endif %}

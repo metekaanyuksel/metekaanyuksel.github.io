@@ -7,7 +7,6 @@ categories: musings
 cover:  "/assets/posts/Some-photos-from-Scandinavia.jpeg"
 ---
 
-
 <img src="/assets/posts/copenhagen26-crow.jpeg" width="100%" height="600px">
 
 <img src="/assets/posts/oslo1.JPG" width="100%" height="600px">

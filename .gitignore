@@ -1,3 +1,20 @@
-!.gitignore
 .DS_Store
-**/.DS_Store
+Thumbs.db
+desktop.ini
+
+.Rhistory
+.Rapp.history
+.RData
+.Rproj.user/
+
+*.swp
+*~
+*.bak
+
+# Jekyll build output and caches (GitHub Actions builds the site itself)
+_site/
+.sass-cache/
+.jekyll-cache/
+
+# Claude Code's local settings for this machine
+.claude/settings.local.json

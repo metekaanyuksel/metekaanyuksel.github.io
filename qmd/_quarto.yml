@@ -1,0 +1,13 @@
+project:
+  type: default
+  render:
+    - "*.qmd"
+  post-render: ./post-render.sh
+
+format:
+  md:
+    variant: gfm
+
+knitr:
+  opts_chunk:
+    dpi: 192

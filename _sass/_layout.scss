@@ -1,3 +1,4 @@
+@use "sass:color";
 // Primary site layout for Centrarium Theme
 
 /*
@@ -13,6 +14,15 @@ $desktop: $b1;
 /*
 *	Globals
 */
+// Virion cursor — off by default, toggled by the virion in the nav
+:root { --cursor: auto; --cursor-link: pointer; }
+html.virion-cursor {
+  --cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='27' fill='%235f6f3a'/%3E%3Cg transform='rotate(0,50,50)'%3E%3Crect x='47' y='14' width='6' height='9' fill='%235f6f3a'/%3E%3Cellipse cx='50' cy='10' rx='9' ry='5' fill='%235f6f3a'/%3E%3C/g%3E%3Cg transform='rotate(45,50,50)'%3E%3Crect x='47' y='14' width='6' height='9' fill='%235f6f3a'/%3E%3Cellipse cx='50' cy='10' rx='9' ry='5' fill='%235f6f3a'/%3E%3C/g%3E%3Cg transform='rotate(90,50,50)'%3E%3Crect x='47' y='14' width='6' height='9' fill='%235f6f3a'/%3E%3Cellipse cx='50' cy='10' rx='9' ry='5' fill='%235f6f3a'/%3E%3C/g%3E%3Cg transform='rotate(135,50,50)'%3E%3Crect x='47' y='14' width='6' height='9' fill='%235f6f3a'/%3E%3Cellipse cx='50' cy='10' rx='9' ry='5' fill='%235f6f3a'/%3E%3C/g%3E%3Cg transform='rotate(180,50,50)'%3E%3Crect x='47' y='14' width='6' height='9' fill='%235f6f3a'/%3E%3Cellipse cx='50' cy='10' rx='9' ry='5' fill='%235f6f3a'/%3E%3C/g%3E%3Cg transform='rotate(225,50,50)'%3E%3Crect x='47' y='14' width='6' height='9' fill='%235f6f3a'/%3E%3Cellipse cx='50' cy='10' rx='9' ry='5' fill='%235f6f3a'/%3E%3C/g%3E%3Cg transform='rotate(270,50,50)'%3E%3Crect x='47' y='14' width='6' height='9' fill='%235f6f3a'/%3E%3Cellipse cx='50' cy='10' rx='9' ry='5' fill='%235f6f3a'/%3E%3C/g%3E%3Cg transform='rotate(315,50,50)'%3E%3Crect x='47' y='14' width='6' height='9' fill='%235f6f3a'/%3E%3Cellipse cx='50' cy='10' rx='9' ry='5' fill='%235f6f3a'/%3E%3C/g%3E%3Cg transform='rotate(22.5,50,50)'%3E%3Crect x='47' y='17' width='6' height='6' fill='%235f6f3a'/%3E%3Ccircle cx='50' cy='14' r='4.5' fill='%235f6f3a'/%3E%3C/g%3E%3Cg transform='rotate(112.5,50,50)'%3E%3Crect x='47' y='17' width='6' height='6' fill='%235f6f3a'/%3E%3Ccircle cx='50' cy='14' r='4.5' fill='%235f6f3a'/%3E%3C/g%3E%3Cg transform='rotate(202.5,50,50)'%3E%3Crect x='47' y='17' width='6' height='6' fill='%235f6f3a'/%3E%3Ccircle cx='50' cy='14' r='4.5' fill='%235f6f3a'/%3E%3C/g%3E%3Cg transform='rotate(292.5,50,50)'%3E%3Crect x='47' y='17' width='6' height='6' fill='%235f6f3a'/%3E%3Ccircle cx='50' cy='14' r='4.5' fill='%235f6f3a'/%3E%3C/g%3E%3C/svg%3E") 12 12, auto;
+  --cursor-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='27' fill='%234a5a2d'/%3E%3Cg transform='rotate(0,50,50)'%3E%3Crect x='47' y='14' width='6' height='9' fill='%234a5a2d'/%3E%3Cellipse cx='50' cy='10' rx='9' ry='5' fill='%234a5a2d'/%3E%3C/g%3E%3Cg transform='rotate(45,50,50)'%3E%3Crect x='47' y='14' width='6' height='9' fill='%234a5a2d'/%3E%3Cellipse cx='50' cy='10' rx='9' ry='5' fill='%234a5a2d'/%3E%3C/g%3E%3Cg transform='rotate(90,50,50)'%3E%3Crect x='47' y='14' width='6' height='9' fill='%234a5a2d'/%3E%3Cellipse cx='50' cy='10' rx='9' ry='5' fill='%234a5a2d'/%3E%3C/g%3E%3Cg transform='rotate(135,50,50)'%3E%3Crect x='47' y='14' width='6' height='9' fill='%234a5a2d'/%3E%3Cellipse cx='50' cy='10' rx='9' ry='5' fill='%234a5a2d'/%3E%3C/g%3E%3Cg transform='rotate(180,50,50)'%3E%3Crect x='47' y='14' width='6' height='9' fill='%234a5a2d'/%3E%3Cellipse cx='50' cy='10' rx='9' ry='5' fill='%234a5a2d'/%3E%3C/g%3E%3Cg transform='rotate(225,50,50)'%3E%3Crect x='47' y='14' width='6' height='9' fill='%234a5a2d'/%3E%3Cellipse cx='50' cy='10' rx='9' ry='5' fill='%234a5a2d'/%3E%3C/g%3E%3Cg transform='rotate(270,50,50)'%3E%3Crect x='47' y='14' width='6' height='9' fill='%234a5a2d'/%3E%3Cellipse cx='50' cy='10' rx='9' ry='5' fill='%234a5a2d'/%3E%3C/g%3E%3Cg transform='rotate(315,50,50)'%3E%3Crect x='47' y='14' width='6' height='9' fill='%234a5a2d'/%3E%3Cellipse cx='50' cy='10' rx='9' ry='5' fill='%234a5a2d'/%3E%3C/g%3E%3Cg transform='rotate(22.5,50,50)'%3E%3Crect x='47' y='17' width='6' height='6' fill='%234a5a2d'/%3E%3Ccircle cx='50' cy='14' r='4.5' fill='%234a5a2d'/%3E%3C/g%3E%3Cg transform='rotate(112.5,50,50)'%3E%3Crect x='47' y='17' width='6' height='6' fill='%234a5a2d'/%3E%3Ccircle cx='50' cy='14' r='4.5' fill='%234a5a2d'/%3E%3C/g%3E%3Cg transform='rotate(202.5,50,50)'%3E%3Crect x='47' y='17' width='6' height='6' fill='%234a5a2d'/%3E%3Ccircle cx='50' cy='14' r='4.5' fill='%234a5a2d'/%3E%3C/g%3E%3Cg transform='rotate(292.5,50,50)'%3E%3Crect x='47' y='17' width='6' height='6' fill='%234a5a2d'/%3E%3Ccircle cx='50' cy='14' r='4.5' fill='%234a5a2d'/%3E%3C/g%3E%3C/svg%3E") 12 12, pointer;
+}
+html { cursor: var(--cursor) !important; }
+a, button { cursor: var(--cursor-link) !important; }
+
 html, body {
 	margin: 0;
 	padding: 0;
@@ -42,8 +52,16 @@ blockquote {
 	padding-left: 3em;
 }
 
+pre {
+  border-left: 3px solid $olive;
+  border-radius: $base-border-radius;
+  overflow-x: auto;
+}
+
 pre code.hljs {
-	font-size: modular-scale(-1);
+  font-size: modular-scale(-1);
+  border-radius: $base-border-radius;
+  padding: 1.2em 1.4em;
 }
 
 .page-divider {
@@ -182,6 +200,25 @@ pre code.hljs {
       display: block;
     }
   }
+  // Virion cursor-switch + dark-mode-switch — only shown on devices with a pointer (not touch)
+  ul li.cursor-switch, ul li.dark-mode-switch { display: none; }
+  @media (hover: hover) and (pointer: fine) {
+    ul li.cursor-switch, ul li.dark-mode-switch {
+      display: block;
+      text-align: right;
+      @include media ($tablet) { display: inline-block; vertical-align: middle; }
+    }
+  }
+  li.cursor-switch button, li.dark-mode-switch button {
+    border: 0; background: none; padding: 0; margin: 0;
+    font-size: inherit; line-height: 1;
+    color: $light-gray;
+    cursor: var(--cursor-link) !important;
+    @include media ($tablet) { vertical-align: -0.1em; padding-right: 0.3em; }
+    &:hover, &[aria-pressed="true"] { color: $olive; }
+    &[aria-pressed="true"]:hover { color: color.adjust($olive, $lightness: -15%); }
+  }
+
   // Nav items
   ul li.nav-link {
     display: block;
@@ -208,6 +245,22 @@ pre code.hljs {
     	}
     }
   }
+}
+
+// Virion icon — CSS mask gives it the virion shape; color comes from the button
+.virion-icon {
+  display: block;
+  width: 1.4em;
+  height: 1.4em;
+  background-color: currentColor;
+  -webkit-mask: url("/assets/virion.svg") center / contain no-repeat;
+  mask: url("/assets/virion.svg") center / contain no-repeat;
+  animation: virion-spin 12s linear infinite;
+}
+
+@keyframes virion-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
 }
 
 /*
@@ -275,6 +328,23 @@ pre code.hljs {
 		height: auto;
 		max-width: 100%;
 	}
+	img.full-height-fig {
+		max-height: calc(100vh - 5rem);
+		max-width: 100%;
+		width: auto !important;
+		height: auto;
+		margin: 1.5rem auto;
+		// On desktop, break out of the text column and span the browser
+		// window (minus a little breathing room on each side).
+		@include media ($desktop) {
+			max-height: none;
+			max-width: none;
+			width: calc(100vw - 4rem) !important;
+			position: relative;
+			left: 50%;
+			transform: translateX(-50%);
+		}
+	}
 	/*
 	*	Posts
 	*/
@@ -318,9 +388,6 @@ pre code.hljs {
 				padding: 0 0.25em;
 				text-decoration: none;
 			}
-		}
-		.disqus {
-			@include span-columns(12);
 		}
 		.post-navigation {
 			font-size: 0.9em;
@@ -371,6 +438,372 @@ pre code.hljs {
 }
 
 /*
+*  Dark Mode — class-based so JS toggle + OS auto-detection both work
+*/
+/*
+*	Email subscribe box (_includes/subscribe.html)
+*/
+.subscribe {
+	max-width: 34em;
+	margin: 2.5em auto 1.5em;
+	padding: 1.4em 1.5em 1.2em;
+	text-align: center;
+	border: 1px solid rgba(0, 0, 0, 0.1);
+	border-radius: 8px;
+	background: rgba(0, 0, 0, 0.02);
+	.subscribe-title { margin: 0 0 0.8em; font-size: 1.05em; font-weight: 600; }
+	.subscribe-form {
+		display: flex; gap: 0.5em; justify-content: center; flex-wrap: wrap;
+		input[type="email"] {
+			flex: 1 1 14em; max-width: 20em; margin: 0;
+			padding: 0.55em 0.75em; font-size: 0.95em;
+			border: 1px solid rgba(0, 0, 0, 0.2); border-radius: 6px; background: #fff; color: #333;
+		}
+		button {
+			margin: 0; padding: 0.55em 1.2em; font-size: 0.95em;
+			border: 0; border-radius: 6px; background: #5f6f3a; color: #fff; cursor: pointer;
+			&:hover { background: #4e5c2f; }
+			&:disabled { opacity: 0.5; cursor: not-allowed; }
+		}
+	}
+	.subscribe-alt { margin: 0.8em 0 0; font-size: 0.78em; opacity: 0.6; }
+}
+.visually-hidden {
+	position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+	clip: rect(0 0 0 0); white-space: nowrap;
+}
+html.dark-mode .subscribe {
+	border-color: rgba(255, 255, 255, 0.1);
+	background: rgba(255, 255, 255, 0.03);
+	.subscribe-form {
+		input[type="email"] { background: #26262a; color: #ddd; border-color: rgba(255, 255, 255, 0.15); }
+		button { background: #7d9445; &:hover { background: #8fa65a; } }
+	}
+}
+
+/*
+*	Publications: a narrower reading column on laptops and up, which leaves room in the right
+*	margin for the BibTeX boxes and the bird's speech bubble
+*/
+@media (min-width: 1100px) {
+	.page-publications { max-width: 680px; margin-left: auto; margin-right: auto; }
+}
+
+/*
+*	Publications: "In the pipeline" note. Hidden until you hover (or tap) the bird's beak,
+*	then it appears just under the beak, like one of the collage's paper labels.
+*/
+.bird-figure {
+	position: relative;
+	margin-bottom: 40px;
+	img { display: block; margin: 0; }
+	.beak {                              // invisible hotspot over the beak (~78-96% across, ~68-83% down)
+		position: absolute;
+		left: 77%;
+		top: 67%;
+		width: 19%;
+		height: 16%;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		cursor: pointer;
+		z-index: 2;
+		&:focus { outline: none; }
+	}
+	.pipeline {                          // a speech bubble for the bird: sits above the beak, grows upward
+		position: absolute;
+		z-index: 3;
+		bottom: 34%;                     // its bottom edge is just above the beak
+		right: 0;
+		box-sizing: border-box;
+		width: 74%;
+		padding: 0.75em 1.05em;
+		font-size: 0.84em;
+		line-height: 1.35;
+		color: #2a2a2a;
+		background: #f3f0e6;             // the cream of the collage's paper labels
+		border-radius: 14px;
+		box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+		opacity: 0;
+		visibility: hidden;
+		transform: translateY(4px);
+		transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+		&::before {                      // the tail, pointing down at the beak tip
+			content: "";
+			position: absolute;
+			bottom: -9px;
+			right: 5%;
+			border: 10px solid transparent;
+			border-bottom: 0;
+			border-top-color: #f3f0e6;
+		}
+		p { margin: 0 0 0.6em; }
+		p:first-child { margin-bottom: 1em; }   // room between the heading and the papers
+		p:last-child { margin-bottom: 0; }
+		ul { margin: 0; padding-left: 1.25em; }
+		li { margin: 0 0 0.6em; }
+		li:last-child { margin-bottom: 0; }
+	}
+	// wide screens: out in the right margin (where the BibTeX boxes sit, but further right),
+	// raised up beside the beak, with the tail pointing left toward it
+	@media (min-width: 1350px) {
+		.pipeline {
+			right: auto;
+			left: calc(100% + 14px);      // right beside the beak tip (the BibTeX boxes sit lower, beside the list)
+			bottom: 22%;                 // bottom edge level with the beak; grows north
+			width: min(34em, calc((100vw - 100%) / 2 - 40px));
+			transform: translateX(-4px);
+			&::before {
+				right: auto;
+				bottom: 0.9em;
+				left: -9px;
+				border: 10px solid transparent;
+				border-left: 0;
+				border-right-color: #f3f0e6;
+			}
+		}
+	}
+	// show on hovering the beak (and keep it open while the mouse is on the bubble), or on tap/focus
+	.beak:hover ~ .pipeline,
+	.beak:focus ~ .pipeline,
+	.pipeline:hover {
+		opacity: 1;
+		visibility: visible;
+		transform: none;
+		transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s;
+	}
+	// phones: the picture is too short to hold the bubble above the beak, so it opens just
+	// below the picture instead, full width, with the tail pointing up at the beak
+	@media (max-width: 700px) {
+		.pipeline {
+			bottom: auto;
+			top: calc(100% + 10px);
+			left: 0;
+			width: 100%;
+			font-size: 0.84em;
+			transform: translateY(-4px);
+			&::before {
+				bottom: auto;
+				top: -9px;
+				border-bottom: 10px solid #f3f0e6;
+				border-top: 0;
+			}
+		}
+	}
+}
+// olive virion bullets in the bubble, even in dark mode (the bubble stays cream)
+html.dark-mode .page .post-content .bird-figure .pipeline ul > li::before { background: #6b7f3a; }
+// keep the label light in dark mode too (it's part of the collage)
+html.dark-mode .bird-figure .pipeline { color: #2a2a2a; box-shadow: 0 2px 14px rgba(0, 0, 0, 0.6); }
+
+/*
+*	404 page
+*/
+.not-found {
+	max-width: 46em;
+	margin: 0 auto;
+	padding: 3em 1em 4em;
+	text-align: center;
+	h1 { margin: 0; font-size: 3.2em; font-weight: 300; letter-spacing: 0.06em; }
+	.not-found-line { margin: 0.3em 0 2em; font-style: italic; opacity: 0.8; }
+	#viral-sim { text-align: left; }
+	.not-found-home { margin-top: 1.8em; font-size: 0.9em; }
+}
+
+/*
+*	Footnote popovers (js/footnotes.js)
+*/
+.fn-popover {
+	position: absolute;
+	z-index: 1000;
+	box-sizing: border-box;
+	padding: 0.75em 0.95em;
+	font-size: 0.85em;
+	line-height: 1.55;
+	color: #333;
+	background: #fff;
+	border: 1px solid rgba(0, 0, 0, 0.12);
+	border-radius: 6px;
+	box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+	opacity: 0;
+	transform: translateY(3px);
+	transition: opacity 0.15s ease, transform 0.15s ease;
+	p { margin: 0 0 0.5em; }
+	p:last-child { margin-bottom: 0; }
+	&.is-visible { opacity: 1; transform: none; }
+	mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
+}
+/*
+*	Influenza virion bullets on pages (not the blog). Same drawing as the nav button.
+*/
+.page:not(.page-blog) .post-content ul:not(.posts-list) > li {
+	list-style: none;
+	position: relative;
+	&::before {
+		content: "";
+		position: absolute;
+		left: -1.45em;
+		top: 0.42em;
+		width: 0.7em;
+		height: 0.7em;
+		background: #6b7f3a;
+		-webkit-mask: url("/assets/virion.svg") center / contain no-repeat;
+		mask: url("/assets/virion.svg") center / contain no-repeat;
+	}
+	&.has-bib::before { display: none; }   // the BibTeX trigger draws its own virion
+}
+html.dark-mode .page:not(.page-blog) .post-content ul:not(.posts-list) > li::before { background: #9dbb62; }
+
+// On Publications the virion bullet is the BibTeX trigger: hover (or tap) it
+.bib-dot {
+	position: absolute;
+	left: -1.45em;
+	top: 0.42em;
+	width: 0.7em;
+	height: 0.7em;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: #6b7f3a;
+	-webkit-mask: url("/assets/virion.svg") center / contain no-repeat;
+	mask: url("/assets/virion.svg") center / contain no-repeat;
+	cursor: pointer;
+	transition: transform 0.25s ease, background-color 0.15s ease;
+	&::after { content: ""; position: absolute; inset: -8px; }
+	&:hover, &:focus-visible { transform: scale(1.35) rotate(45deg); background: #8fa65a; outline: none; }
+}
+// With room in the margin, the bullet is just a bullet (the margin box does the work)
+html.bib-margin .bib-dot { pointer-events: none; }
+.bib-tab {
+	position: absolute;
+	z-index: 10;
+	margin: 0;
+	padding: 0.2em 0.6em;
+	font-family: Menlo, Consolas, monospace;
+	font-size: 11px;
+	line-height: 1.5;
+	color: #6b7f3a;
+	background: transparent;
+	border: 1px solid rgba(107, 127, 58, 0.45);
+	border-radius: 4px;
+	cursor: pointer;
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+	&:hover, &:focus-visible, &.is-copied { background: rgba(107, 127, 58, 0.1); border-color: #6b7f3a; outline: none; }
+}
+html.dark-mode .bib-tab {
+	color: #9dbb62;
+	border-color: rgba(157, 187, 98, 0.4);
+	&:hover, &:focus-visible, &.is-copied { background: rgba(157, 187, 98, 0.1); border-color: #9dbb62; }
+}
+html.dark-mode .bib-dot { background: #9dbb62; &:hover, &:focus-visible { background: #b9d47e; } }
+.bib-popover {
+	padding: 0.55em 0.7em 0.7em;
+	.bib-head {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-bottom: 0.45em;
+		font-size: 0.78em;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		opacity: 0.75;
+	}
+	.bib-copy {
+		margin: 0;
+		padding: 0.15em 0.6em;
+		font-size: 1em;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: inherit;
+		background: transparent;
+		border: 1px solid currentColor;
+		border-radius: 4px;
+		cursor: pointer;
+		&:hover { color: #7d9445; }
+	}
+	pre {
+		margin: 0;
+		padding: 0.6em 0.75em;
+		font-family: Menlo, Consolas, monospace;
+		font-size: 0.74em;
+		line-height: 1.5;
+		white-space: pre-wrap;
+		word-break: break-word;
+		border-radius: 4px;
+		background: rgba(0, 0, 0, 0.04);
+	}
+}
+html.dark-mode .bib-popover pre { background: rgba(255, 255, 255, 0.05); }
+html.dark-mode .fn-popover {
+	color: #c8c8c8;
+	background: #26262a;
+	border-color: rgba(255, 255, 255, 0.1);
+	box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+}
+
+html.dark-mode {
+  body {
+    background-color: #1c1c1e;
+    color: #c8c8c8;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    color: #e0e0e0;
+  }
+  a {
+    color: #8fa65a;
+    &:hover, &:active, &:focus {
+      color: #a8c472;
+    }
+  }
+  code {
+    background-color: #2d2d30;
+    color: #c8c8c8;
+  }
+  pre {
+    border-left-color: #8fa65a;
+    code.hljs {
+      background: #282c34;
+      color: #abb2bf;
+    }
+  }
+  blockquote {
+    border-left-color: #444;
+    color: #888;
+  }
+  .page-divider {
+    border-top-color: #3a3a3a;
+    .one { background: #3a3a3a; }
+    .two { background: #1c1c1e; }
+  }
+  .navigation {
+    background: #1c1c1e;
+    box-shadow: 0 2px #8fa65a;
+    .logo span { color: #e0e0e0; }
+    li.nav-link a { color: #c8c8c8; }
+    li.cursor-switch button, li.dark-mode-switch button {
+      color: #555;
+      &:hover, &[aria-pressed="true"] { color: #8fa65a; }
+      &[aria-pressed="true"]:hover { color: #a8c472; }
+    }
+  }
+  .site-footer {
+    background-color: #261c10;
+  }
+  .site-header-container:not(.has-cover) {
+    background-color: #2a3519;
+  }
+  .page-content {
+    .post-meta { color: #888; }
+    .page .posts-list .post-date { color: #888; }
+    .pagination { color: #888; }
+  }
+  img.full-height-fig {
+    filter: invert(1) hue-rotate(180deg);
+  }
+}
+
+/*
 *	Footer
 */
 .site-footer {
@@ -383,7 +816,7 @@ pre code.hljs {
 	  &:active,
 	  &:focus,
 	  &:hover {
-	    color: darken($link-color, 10%);
+	    color: color.adjust($link-color, $lightness: -10%);
 	  }
 	  &:active,
 	  &:focus {
@@ -395,6 +828,19 @@ pre code.hljs {
 	}
 	.footer-heading {
 
+	}
+	/*
+	*	Credits (full width, below everything)
+	*/
+	.site-credits {
+		clear: both;
+		@include span-columns(12);
+		margin-top: 1.5em;
+		font-size: 0.68em;
+		line-height: 1.6;
+		color: rgba(255, 255, 255, 0.5);
+		p { margin: 0; max-width: none; }
+		a { color: inherit; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.3); text-underline-offset: 2px; }
 	}
 	/*
 	*	Site Navigation (left)

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- flu virion: spherical body with HA (mushroom) and NA (ball) surface proteins -->
+  <!-- Main body -->
+  <circle cx="50" cy="50" r="27"/>
+  <!-- 8 HA spikes (mushroom-shaped) every 45° -->
+  <g transform="rotate(0,50,50)"><rect x="47" y="14" width="6" height="9"/><ellipse cx="50" cy="10" rx="9" ry="5"/></g>
+  <g transform="rotate(45,50,50)"><rect x="47" y="14" width="6" height="9"/><ellipse cx="50" cy="10" rx="9" ry="5"/></g>
+  <g transform="rotate(90,50,50)"><rect x="47" y="14" width="6" height="9"/><ellipse cx="50" cy="10" rx="9" ry="5"/></g>
+  <g transform="rotate(135,50,50)"><rect x="47" y="14" width="6" height="9"/><ellipse cx="50" cy="10" rx="9" ry="5"/></g>
+  <g transform="rotate(180,50,50)"><rect x="47" y="14" width="6" height="9"/><ellipse cx="50" cy="10" rx="9" ry="5"/></g>
+  <g transform="rotate(225,50,50)"><rect x="47" y="14" width="6" height="9"/><ellipse cx="50" cy="10" rx="9" ry="5"/></g>
+  <g transform="rotate(270,50,50)"><rect x="47" y="14" width="6" height="9"/><ellipse cx="50" cy="10" rx="9" ry="5"/></g>
+  <g transform="rotate(315,50,50)"><rect x="47" y="14" width="6" height="9"/><ellipse cx="50" cy="10" rx="9" ry="5"/></g>
+  <!-- 4 NA spikes (ball-on-stem) between HA spikes -->
+  <g transform="rotate(22.5,50,50)"><rect x="47" y="17" width="6" height="6"/><circle cx="50" cy="14" r="4.5"/></g>
+  <g transform="rotate(112.5,50,50)"><rect x="47" y="17" width="6" height="6"/><circle cx="50" cy="14" r="4.5"/></g>
+  <g transform="rotate(202.5,50,50)"><rect x="47" y="17" width="6" height="6"/><circle cx="50" cy="14" r="4.5"/></g>
+  <g transform="rotate(292.5,50,50)"><rect x="47" y="17" width="6" height="6"/><circle cx="50" cy="14" r="4.5"/></g>
+</svg>
