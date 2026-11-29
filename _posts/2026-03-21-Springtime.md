@@ -21,9 +21,9 @@ the trees and streets of my city start filling up with the chirps of
 birds that once left. I love the way every line could plausibly be
 tacked onto every other line and a new meaning introduced. “Does it even
 matter // They leave here, that’s the point. // And from that moment,
-cease to exist for us.” I love that Glück subverts expectations
-about the order of loss: “first their bodies, then their sad cries.” I
-love that the last lines ask us to remember that what is lost can still
+cease to exist for us.” I love that Glück subverts expectations about
+the order of loss: “first their bodies, then their sad cries.” I love
+that the last lines ask us to remember that what is lost can still
 exist, and that the first two lines somewhat flippantly disregard the
 answers provided to the question of if it matters where the birds go
 provided by taxonomy and geography. Did it matter where the birds went?

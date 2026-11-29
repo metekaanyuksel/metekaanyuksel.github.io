@@ -37,7 +37,7 @@ thought it would be fun to give these takes a home, emphasizing that
 
 -   01:27 01/01: The Mathematical Grift must stop. The equations aren’t
     profound, audiences are just eager for meaning.
--   19:27 06/01: THE WORLD IS NON-MARKOV, I DON'T FORGIVE OR FORGET.
+-   19:27 06/01: THE WORLD IS NON-MARKOV, I DON’T FORGIVE OR FORGET.
 -   17:44 09/01: Effective parameters = simulacrum.
 -   22:14 29/03: Plasticity is just free will!
 -   23:59 15/04: Jumps are real, diffusion is fake.
@@ -55,7 +55,8 @@ thought it would be fun to give these takes a home, emphasizing that
     for that nonsense.
 -   09:41 15/09: Diploidy is when you are born into a family.
     Recessivity is when a Black Sheep gets a free ride.
--   21:42 16/09: Selection abuses and uses. It chews you up and spits you out and then moves on to the next hot new thing.
+-   21:42 16/09: Selection abuses and uses. It chews you up and spits
+    you out and then moves on to the next hot new thing.
 -   15:47 27/09: I’m not delusional, I’m a mathematical modeler.
 -   20:07 19/11: GxE is niche construction.
 

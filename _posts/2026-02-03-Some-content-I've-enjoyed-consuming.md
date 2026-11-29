@@ -16,7 +16,8 @@ of interest to others.
 
 <img src="/assets/posts/ducks_cdmx.jpeg" alt="Ducks CDMX" width="100%" height="600px">
 
-To start, I thought I could share a few papers that I have recently enjoyed reading, among other pieces of content that I have consumed and
+To start, I thought I could share a few papers that I have recently
+enjoyed reading, among other pieces of content that I have consumed and
 would like to share.
 
 1.  **Evans, S. (2000). [Kingman’s coalescent as a random metric
@@ -24,8 +25,9 @@ would like to share.
     Here, Evans shows that realizations of the coalescent process, where
     lineages merge pairwise at rate 1 back in time (i.e., find shared
     genetic ancestors), can be understood as a *metric space* with an
-    associated topology. In particular, the coalescent induces a random (ultra)metric and, thus, topology on the set of individuals.
-    It turns out that, in this topology, sequences of individuals whose
+    associated topology. In particular, the coalescent induces a random
+    (ultra)metric and, thus, topology on the set of individuals. It
+    turns out that, in this topology, sequences of individuals whose
     pairwise coalescence times are getting closer and closer (i.e.,
     Cauchy sequences of individuals in this space) don’t have limits in
     the space\*. (The same thing happens when one considers sequences of
@@ -48,7 +50,8 @@ for all $t > 0$. (In other words, when we start with infinitely many
 blocks, only finitely few are left after a positive amount of time.)
 This means there is an infinite amount of coalescence in every interval
 $[0,t]$. From these rapid coalescences, one can construct Cauchy
-sequences which have limits at time $t=0$. But there is, in fact, no coalescence at $t=0$ itself! Instead, coalescence begins as soon as the
+sequences which have limits at time $t=0$. But there is, in fact, no
+coalescence at $t=0$ itself! Instead, coalescence begins as soon as the
 clock starts running. As a consequence of the infinitely fast
 coalescence occurring *away from time zero*, sequences of individuals
 whose coalescence times go to zero converge to points which are not in
@@ -107,9 +110,9 @@ the space.
 
 5.  **[This
     profile](https://www.newyorker.com/magazine/2023/09/25/jeremy-o-harris-before-and-after-slave-play)
-    about playwright Jeremy O. Harris.** I had just seen “Slave Play”
-    in Toronto and was eager to learn more about Harris. The profile was
-    a really interesting look into his creative process and to the
+    about playwright Jeremy O. Harris.** I had just seen “Slave Play” in
+    Toronto and was eager to learn more about Harris. The profile was a
+    really interesting look into his creative process and to the
     controversy around his work. I was particularly moved by Harris’
     time at Yale, which culminated in [“Yell: A Documentary of My Time
     Here”](https://www.nplusonemag.com/issue-38/fiction-drama/yell-a-documentary-of-my-time-here/).
@@ -135,7 +138,8 @@ the space.
     circles.** One can write entire books about the methodological flaws
     of this kind of “research”; there is nothing meaningful that can be
     learned from this kind of analysis. At the same time, this kind of
-    application of human genetic data is not nearly as surprising as it should be. Many human genetic datasets have gotten into the hands of
+    application of human genetic data is not nearly as surprising as it
+    should be. Many human genetic datasets have gotten into the hands of
     racist freaks and, in the process, the privacy of study participants
     compromised. An incredibly troubling part of the story is that
     investigators who collected the data to study brain development *did

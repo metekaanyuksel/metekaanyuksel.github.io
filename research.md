@@ -9,7 +9,7 @@ custom_js:
   - viral-emergence
 ---
 
-**I use mechanistic mathematical models, genomic data, and computational statistical tools to answer biological questions.** I am currently spending most of my time thinking about mutation, recombination, and other aspects of genetic architecture, which are usually thought of as inputs to the evolutionary process but are also outputs.
+**I use mechanistic mathematical models, genomic data, and computational statistical tools to answer biological questions.** I am currently spending most of my time thinking about mutation, recombination, and other aspects of genetic architecture, which are usually thought of as inputs _to_ the evolutionary process but are also outputs _of_ the process!
 
 <div style="margin: 40px 0;">
   <img src="/assets/bear.JPG" style="width: 100%; max-width: none;">
@@ -17,7 +17,7 @@ custom_js:
 
 Some questions that have guided or are guiding my work:
 
-1. **How does recombination rate variation[^1] evolve?** Recombination is a key event in meiosis and the life cycles of sexually reproducing species. Yet it varies and evolves in almost every way measured to date. An especially interesting way in which recombination varies is _along_ genomes. The landscape (i.e., distribution) of recombination varies between gametes, individuals, sexes, populations, and species[^2] and appears to be quite evolutionarily labile. A wealth of data (e.g., from single-sperm sequencing in humans and other species) makes it an exciting time to think about variation in recombination at these scales. I've been working on developing theory to understand how the recombination landscape evolves under neutrality (i.e., as modifiers arise, recombine onto various haplotypes depending on the effects they induce, and stochastically drift in frequency) and under background selection (i.e., the influx of new deleterious mutations and the coincident reduction in effective size).
+1. **How does recombination rate variation[^1] evolve?** Recombination is a key event in meiosis and the life cycles of sexually reproducing species. Yet it varies and evolves in almost every way measured to date. An especially interesting way in which recombination varies is _along_ genomes, at both fine and coarse scales. In humans, fine-scale variation is determined primarily by the binding affinity of the zinc finger domain of the gene _PRDM9_. _PRDM9_-guided "hotspots" of recombination experience rates of crossing over that are $\sim 10-100$ fold higher than the genome-wide average, but are also destroyed by biased gene conversion. These pressures have fueled shifts in the locations of recombination hotspots in human history. More generally, recombination landscapes themselves vary between gametes, individuals, sexes, populations, and species[^2] and appear to be quite evolutionarily labile. A wealth of data (e.g., from single-sperm sequencing in humans and other species) makes it an exciting time to think about variation in recombination across genomic scales. I've been working on developing theory to understand how the recombination landscape evolves under neutrality (i.e., as modifiers arise, recombine onto various haplotypes depending on the effects they induce, and stochastically drift in frequency) and under background selection (i.e., the influx of new deleterious mutations and the coincident reduction in effective size).
 
    <figure class="recomb-figure" style="margin: 2em 0 1.5em;">
      <div id="recomb-sim"></div>
@@ -39,7 +39,7 @@ Some questions that have guided or are guiding my work:
 
 [^1]: A great introduction to the subject is [this paper](https://www.nature.com/articles/s41576-020-0240-1) by Peñalba and Wolf.
 
-[^2]: In fact, there is a remarkable experiment showing that the gene PRDM9, which determines where recombination occurs on the genome (i.e., the set of recombination _hotspots_) in many vertebrates, underlies [the formation of different species](https://www.nature.com/articles/nature16931) to begin with 😱.
+[^2]: In fact, there is a remarkable experiment showing that _PRDM9_ underlies [the formation of different species](https://www.nature.com/articles/nature16931) to begin with 😱.
 
 [^3]: This estimate comes from Holmes, _The Evolution and Emergence of RNA Viruses_ (2009), which is probably one of my favorite scientific texts!
 

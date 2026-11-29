@@ -59,9 +59,9 @@ added: given two loops $f_1$ and $f_2$, move on the topological space
 according to $f_1$ at twice the usual speed, and then do the same thing
 but according to $f_2$. This defines a new loop
 $f_3 = f_2 \circ f_1 \colon [0,1] \to X$ which starts at $f_1(0) = x_0$,
-returns to this point (that is, $f_1(1/2) = f_2(1/2) = x_0$), and ends at
-$f_2(1) = x_0$. One can show that $\circ$ defines a group operation on
-the space of loop classes. In particular, $\circ$ is associative, the
+returns to this point (that is, $f_1(1/2) = f_2(1/2) = x_0$), and ends
+at $f_2(1) = x_0$. One can show that $\circ$ defines a group operation
+on the space of loop classes. In particular, $\circ$ is associative, the
 “identity” loop ($f(t) = x_0$ for all $t$) is such that
 $f_1 \circ f = f_1$ for all $f_1$, and for any loop class $f_1$ there is
 an “inverse” loop $f_1^{-1} = f_1(1-t)$ defined by running $f_1$ in
@@ -75,9 +75,10 @@ and group theory. Topology is all about characterizing how close things
 are to each other, and group theory is about characterizing symmetries.
 It turns out that, through the fundamental group, knowledge of what
 topological spaces are equivalent can be translated into what group
-structures are equivalent and vice versa. A coffee cup with a handle is not, topologically speaking, the same as a coffee cup without a handle: the
-number of holes and, thus, notions of “closeness” of points on the two
-cups differ. We would not consider the two cups the “same”
+structures are equivalent and vice versa. A coffee cup with a handle is
+not, topologically speaking, the same as a coffee cup without a handle:
+the number of holes and, thus, notions of “closeness” of points on the
+two cups differ. We would not consider the two cups the “same”
 topologically. The fundamental groups of the cups reflect this lack of
 equivalence: symmetries of loops on these cups also differ.
 
@@ -111,8 +112,8 @@ Now…for some not-so-principled analogizing…
 
 Species are collections of individuals which share phenotypes that
 reflect reproductive cohesion. In this sense, **every species can be
-thought of as a category.** The structure within species can be described
-by the full history of inheritance of the molecules (DNA, RNA,
+thought of as a category.** The structure within species can be
+described by the full history of inheritance of the molecules (DNA, RNA,
 epigenetic marks, chaperones) which make up individuals. In this sense,
 **the genealogy of individuals can be thought of as the set of arrows
 relating things (individuals) in the category (species).** Those
@@ -129,8 +130,9 @@ functors which relate the categories in a structure-preserving way? An
 obvious answer is the phylogeny, the full history of descent giving rise
 to present-day lineages.** It is arguably through this object that most
 inference of evolutionary processes is made. Comparative methods let us
-estimate parameters of interest, e.g., rates of evolution, by superimposing a stochastic model of evolution (e.g., Brownian motion)
-on the branches of the tree(s) relating contemporary species. It can be
+estimate parameters of interest, e.g., rates of evolution, by
+superimposing a stochastic model of evolution (e.g., Brownian motion) on
+the branches of the tree(s) relating contemporary species. It can be
 argued that the functoriality of the phylogeny is what makes comparative
 methods work (i.e., the reason we can estimate evolutionary parameters).
 Similarly, one can recast phylogenetic reconstruction as a functor
