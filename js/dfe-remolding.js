@@ -9,7 +9,9 @@
  *     so the walk visibly slows as the beneficial tail is depleted.
  *
  * Drawn: faint outline = initial DFE, filled curve = current DFE, arcs = substitutions.
- * Click to restart.
+ * Hovering a green (beneficial) arc holds it and highlights it; clicking it opens a paper on
+ * the evolution of the DFE in a new tab (green arcs alternate between `links`).
+ * Click anywhere else to restart.
  */
 var DFE_CONFIG = {
   N: 150,                   // population size: smaller N lets weakly deleterious mutations fix (|s| ~ 1/N)
@@ -24,6 +26,12 @@ var DFE_CONFIG = {
   msPerTime: 450,          // ms of animation per unit of 1/(N mu)... scaled by L below
   arcMs: 1100,              // lifetime of an arc
   restartAfter: 850,      // substitutions before the walk restarts
+  links: [                  // papers behind the green (beneficial) arcs
+    { url: 'https://doi.org/10.1016/j.tpb.2025.09.003',
+      title: 'Morales, Kushnir & Wahl (2025) Dynamics of the distribution of fitness effects during adaptation. Theor. Popul. Biol.' },
+    { url: 'https://doi.org/10.1534/genetics.114.173815',
+      title: 'Rice, Good & Desai (2015) The evolutionarily stable distribution of fitness effects. Genetics' }
+  ],
   colors: {                 // [light, dark]
     fill:  ['#8a9a5b', '#9dbb62'],
     ben:   ['#5f6f3a', '#a9c46e'],
@@ -51,7 +59,7 @@ var DFE_CONFIG = {
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // ---------- model ----------
-    var s, init0, target, shown, arcs, nSubs, nextAt, yMax;
+    var s, init0, target, shown, arcs, nSubs, nextAt, yMax, hovered = null, nLinked = 0;
     var grid = new Float64Array(G);
     for (var g = 0; g < G; g++) grid[g] = -C.sLim + (g + 0.5) * C.binWidth;   // bin centres
 
@@ -80,7 +88,7 @@ var DFE_CONFIG = {
       yMax = 0;
       for (var g = 0; g < G; g++) yMax = Math.max(yMax, target[g]);
       yMax *= 1.15;
-      arcs = []; nSubs = 0; nextAt = performance.now() + 600;
+      arcs = []; hovered = null; nSubs = 0; nextAt = performance.now() + 600;
     }
 
     function substitute(now) {
@@ -92,7 +100,7 @@ var DFE_CONFIG = {
       s[k] = to;
       kernel(target, from, -1);
       kernel(target, to, 1);
-      arcs.push({ a: from, b: to, t0: now });
+      arcs.push({ a: from, b: to, t0: now, link: from > 0 ? C.links[nLinked++ % C.links.length] : null });
       nSubs++;
       // waiting time ~ Exp(R) in units of 1/(N mu); scale so the cadence slows as R falls
       var gap = rexp(1 / R) * C.msPerTime * C.sites / 1000;
@@ -114,6 +122,11 @@ var DFE_CONFIG = {
     function X(x) { return pad.l + (x + C.sLim) / (2 * C.sLim) * pw; }
     function Y(d) { return pad.t + ph - Math.min(d / yMax, 1) * ph; }
     function densAt(x) { return shown[binOf(x)]; }
+    function arcGeom(A) {                            // quadratic Bezier from s to -s/(1+s)
+      var ax = X(A.a), bx = X(A.b), ay = Y(densAt(A.a)) - 3, by = Y(densAt(A.b)) - 3;
+      var lift = Math.min(ph * 0.55, 18 + Math.abs(bx - ax) * 0.55);
+      return { ax: ax, ay: ay, bx: bx, by: by, cx: (ax + bx) / 2, cy: Math.min(ay, by) - lift };
+    }
 
     function rgba(hex, a) {
       var n = parseInt(hex.slice(1), 16);
@@ -169,21 +182,20 @@ var DFE_CONFIG = {
 
       // substitution arcs: from s to -s/(1+s), above the curve, fading out
       for (var i = arcs.length - 1; i >= 0; i--) {
-        var A = arcs[i], p = (now - A.t0) / C.arcMs;
+        var A = arcs[i];
+        if (A === hovered && now - A.t0 > 0.45 * C.arcMs) A.t0 = now - 0.45 * C.arcMs;   // hold a hovered arc fully drawn
+        var p = (now - A.t0) / C.arcMs;
         if (p >= 1) { arcs.splice(i, 1); continue; }
-        var ax = X(A.a), bx = X(A.b);
-        var ay = Y(densAt(A.a)) - 3, by = Y(densAt(A.b)) - 3;
-        var lift = Math.min(ph * 0.55, 18 + Math.abs(bx - ax) * 0.55);
-        var cx = (ax + bx) / 2, cy = Math.min(ay, by) - lift;
+        var gm = arcGeom(A);
         var drawn = Math.min(1, p / 0.45);               // arc grows, then fades
-        var alpha = p < 0.45 ? 0.75 : 0.75 * (1 - (p - 0.45) / 0.55);
+        var alpha = A === hovered ? 1 : p < 0.45 ? 0.75 : 0.75 * (1 - (p - 0.45) / 0.55);
         var col = A.a > 0 ? ben : del;
-        ctx.strokeStyle = rgba(col, alpha); ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.moveTo(ax, ay);
+        ctx.strokeStyle = rgba(col, alpha); ctx.lineWidth = A === hovered ? 2.4 : 1.2;
+        ctx.beginPath(); ctx.moveTo(gm.ax, gm.ay);
         var n = 24;
         for (var k = 1; k <= n * drawn; k++) {
           var q = k / n, v = 1 - q;
-          ctx.lineTo(v * v * ax + 2 * v * q * cx + q * q * bx, v * v * ay + 2 * v * q * cy + q * q * by);
+          ctx.lineTo(v * v * gm.ax + 2 * v * q * gm.cx + q * q * gm.bx, v * v * gm.ay + 2 * v * q * gm.cy + q * q * gm.by);
         }
         ctx.stroke();
       }
@@ -227,7 +239,35 @@ var DFE_CONFIG = {
     }
     if ('ResizeObserver' in window) new ResizeObserver(resize).observe(host);
     else window.addEventListener('resize', resize);
-    canvas.addEventListener('click', reset);
+    // Green (beneficial) arcs link to papers on the evolution of the DFE: hovering one holds
+    // and highlights it (with the citation as a tooltip); clicking it opens the paper in a new tab.
+    function linkedArcAt(ev) {
+      var rect = canvas.getBoundingClientRect(), mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
+      var now = performance.now();
+      for (var i = arcs.length - 1; i >= 0; i--) {
+        var A = arcs[i];
+        if (!A.link) continue;
+        var gm = arcGeom(A), drawn = Math.min(1, (now - A.t0) / C.arcMs / 0.45);
+        for (var k = 0; k <= 24 * drawn; k++) {
+          var q = k / 24, v = 1 - q;
+          var px = v * v * gm.ax + 2 * v * q * gm.cx + q * q * gm.bx, py = v * v * gm.ay + 2 * v * q * gm.cy + q * q * gm.by;
+          if ((px - mx) * (px - mx) + (py - my) * (py - my) <= 49) return A;
+        }
+      }
+      return null;
+    }
+    canvas.addEventListener('mousemove', function (ev) {
+      var A = linkedArcAt(ev);
+      if (A === hovered) return;
+      hovered = A;
+      canvas.title = A ? A.link.title + ' (click to open)' : '';
+    });
+    canvas.addEventListener('mouseleave', function () { hovered = null; canvas.title = ''; });
+    canvas.addEventListener('click', function (ev) {
+      var A = linkedArcAt(ev);
+      if (A) { window.open(A.link.url, '_blank', 'noopener'); return; }
+      reset();
+    });
 
     resize(); reset(); start();
   }

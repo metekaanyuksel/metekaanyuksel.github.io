@@ -36,6 +36,7 @@ while IFS= read -r md_file; do
   cover=$(get_field "cover" "$qmd_file")
   categories=$(get_field "categories" "$qmd_file")
   author=$(get_field "author" "$qmd_file")
+  cover_opacity=$(get_field "cover_opacity" "$qmd_file")
 
   [ -z "$categories" ] && categories="musings"
   [ -z "$author" ]     && author="Mete Yuksel"
@@ -98,6 +99,7 @@ while IFS= read -r md_file; do
     printf    "author: %s\n"       "$author"
     printf    "categories: %s\n"   "$categories"
     [ -n "$cover" ]      && printf 'cover:  "%s"\n' "$cover"
+    [ -n "$cover_opacity" ] && printf "cover_opacity: %s\n" "$cover_opacity"
     printf -- "---\n\n"
     printf    "%s\n" "$body"
   } > "$posts_file"

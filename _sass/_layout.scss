@@ -115,6 +115,22 @@ pre code.hljs {
 			font-size: modular-scale(1);
 		}
 	}
+	// Per-post faded cover (front matter `cover_opacity`): the image sits on a
+	// pseudo-element so only it fades, not the title text.
+	&.faded-cover {
+		position: relative;
+		isolation: isolate;
+		&::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			background-image: var(--cover-image);
+			background-position: 50% 50%;
+			background-size: cover;
+			opacity: var(--cover-opacity);
+		}
+	}
 	.scrim {
 		padding: 3em 1em;
 		&.has-cover {
@@ -898,4 +914,26 @@ html.dark-mode {
 			text-decoration: underline;
 		}
 	}
+}
+
+/*
+*	Summary box (blog posts): wrap with <div class="summary-box" markdown="1">
+*/
+.summary-box {
+	border: 1px solid rgba(107, 127, 58, 0.45);
+	border-left: 4px solid #6b7f3a;
+	border-radius: 6px;
+	background: rgba(107, 127, 58, 0.07);
+	padding: 1.1em 1.4em 0.4em;
+	margin: 1.2em 0 1.8em;
+	> :first-child { margin-top: 0; }
+	> :last-child { margin-bottom: 0.8em; }
+	ul { margin: 0.6em 0 0.8em; }
+	li { margin-bottom: 0.6em; }
+	li > p { margin: 0; }
+}
+html.dark-mode .summary-box {
+	border-color: rgba(157, 187, 98, 0.35);
+	border-left-color: #9dbb62;
+	background: rgba(157, 187, 98, 0.08);
 }

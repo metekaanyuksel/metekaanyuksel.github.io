@@ -3,7 +3,11 @@ layout: default
 ---
 <div class="post">
 
+{% if page.cover and page.cover_opacity %}
+<div class="post-header-container has-cover faded-cover" style="--cover-image: url('{{ page.cover | prepend: site.baseurl }}'); --cover-opacity: {{ page.cover_opacity }};">
+{% else %}
 <div class="post-header-container {% if page.cover %}has-cover{% endif %}" {% if page.cover %}style="background-image: url({{ page.cover | prepend: site.baseurl }});"{% endif %}>
+{% endif %}
   <div class="scrim {% if page.cover %}has-cover{% endif %}">
     <header class="post-header">
       <h1 class="title">{{ page.title }}</h1>

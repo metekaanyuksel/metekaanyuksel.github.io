@@ -11,7 +11,8 @@
  *   - trans modifiers (PRDM9-like): a new allele sweeps and seeds a fresh set of hotspots
  *     at random positions. Rate transRate.
  * Drawn: filled curve = current landscape, faint line = the landscape a little while ago
- * (it trails the current one), ticks = where modifiers act. Click to restart.
+ * (it trails the current one), ticks = where modifiers act. Hovering the PRDM9-like locus
+ * highlights it; clicking it opens Myers et al. (2010) in a new tab. Click elsewhere to restart.
  */
 var RECOMB_CONFIG = {
   cisRate: 1.2,
@@ -27,6 +28,10 @@ var RECOMB_CONFIG = {
   maxGapMs: 900,
   hitMs: 900,
   trailEase: 0.012,           // how fast the faint trailing landscape catches up
+  prdm9Link: {
+    url: 'https://doi.org/10.1126/science.1182363',
+    title: 'Myers et al. (2010) Drive against hotspot motifs in primates implicates the PRDM9 gene in meiotic recombination. Science'
+  },
   colors: {                   // [light, dark]
     up:   ['#5f6f3a', '#a9c46e'],
     down: ['#b5542f', '#e5825c'],
@@ -57,7 +62,7 @@ var RECOMB_CONFIG = {
     for (var g = 0; g < G; g++) grid[g] = g / (G - 1);
 
     // ---------- model ----------
-    var B, hot, target, shown, trail, hits, mods, nextAt, yMax;
+    var B, hot, target, shown, trail, hits, mods, nextAt, yMax, prdmHover = false;
 
     function rexp(m) { return -m * Math.log(1 - Math.random()); }
     function rnorm() { return Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random()); }
@@ -204,9 +209,17 @@ var RECOMB_CONFIG = {
       // the trans modifier locus (PRDM9-like): one band, darker with each new allele
       var nTrans = 0;
       for (var mj = 0; mj < mods.length; mj++) if (mods[mj].trans) nTrans++;
-      ctx.fillStyle = rgba(line, Math.min(0.9, 0.3 + 0.12 * nTrans));
+      ctx.fillStyle = rgba(line, prdmHover ? 1 : Math.min(0.9, 0.3 + 0.12 * nTrans));
       ctx.fillRect(X(PRDM9) - 2, cy - ch / 2, 4, ch);
       ctx.restore();
+      if (prdmHover) {                                         // hovered: ring the locus and label it
+        ctx.strokeStyle = rgba(line, 0.95); ctx.lineWidth = 1.5;
+        ctx.strokeRect(X(PRDM9) - 4.5, cy - ch / 2 - 2.5, 9, ch + 5);
+        ctx.fillStyle = rgba(line, 0.95);
+        ctx.font = 'italic 11px ' + C.font;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+        ctx.fillText('PRDM9', X(PRDM9), cy - ch / 2 - 4);
+      }
 
       // modifier hits: a tick on the chromosome and a fading drop onto the landscape
       for (var i = hits.length - 1; i >= 0; i--) {
@@ -272,7 +285,23 @@ var RECOMB_CONFIG = {
     }
     if ('ResizeObserver' in window) new ResizeObserver(resize).observe(host);
     else window.addEventListener('resize', resize);
-    canvas.addEventListener('click', reset);
+    // The PRDM9-like locus links to Myers et al. (2010): hovering it highlights it (citation as
+    // a tooltip); clicking it opens the paper in a new tab.
+    function onPrdm9(ev) {
+      var rect = canvas.getBoundingClientRect(), mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
+      return Math.abs(mx - X(PRDM9)) <= 7 && Math.abs(my - (pad.t + ph + 12)) <= 10;
+    }
+    canvas.addEventListener('mousemove', function (ev) {
+      var h = onPrdm9(ev);
+      if (h === prdmHover) return;
+      prdmHover = h;
+      canvas.title = h ? C.prdm9Link.title + ' (click to open)' : '';
+    });
+    canvas.addEventListener('mouseleave', function () { prdmHover = false; canvas.title = ''; });
+    canvas.addEventListener('click', function (ev) {
+      if (onPrdm9(ev)) { window.open(C.prdm9Link.url, '_blank', 'noopener'); return; }
+      reset();
+    });
 
     resize(); reset(); start();
   }

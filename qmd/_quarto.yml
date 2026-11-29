@@ -11,3 +11,4 @@ format:
 knitr:
   opts_chunk:
     dpi: 192
+    dev: svglite

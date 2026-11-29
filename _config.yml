@@ -10,6 +10,7 @@ exclude:            # files that are part of the repo but not of the website
   - qmd/              # Quarto sources and drafts (the rendered posts live in _posts/)
   - render-qmds.sh
   - render-website.sh
+  - preview.sh
   - README.md
   - LICENSE.md
   - Gemfile
