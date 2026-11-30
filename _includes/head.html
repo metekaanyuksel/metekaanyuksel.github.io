@@ -69,6 +69,11 @@
 	<script type="text/javascript">
 		window.tooltips = []
 	</script>
+  {% if site.goatcounter and jekyll.environment == "production" %}
+  <!-- Visitor analytics (GoatCounter): page views, referrers, country/region, browser, screen size, time -->
+  <script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+  {% endif %}
   <!-- MathJax for LaTeX math rendering -->
   <script>
     window.MathJax = {

@@ -38,6 +38,10 @@ future: true
 inter_post_navigation: false
 highlightjs_theme: "atom-one-light"
 
+# Visitor analytics: your GoatCounter site code (the "xyz" in xyz.goatcounter.com).
+# Leave blank to disable. Only loaded on the live site, not local previews.
+goatcounter: "metekaanyuksel"
+
 kramdown:
   syntax_highlighter: none
 
