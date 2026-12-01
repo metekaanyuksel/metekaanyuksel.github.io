@@ -41,25 +41,76 @@
     function placeNear(anchor, side) {
       var a = anchor.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
       box.style.top = '0px';
+      // one width for every entry, as long as it fits on screen
+      var natural = 860;
       var w, left;
       if (side === 'left') {                              // open leftwards from a margin box
-        w = Math.min(500, a.right - 16);
+        w = Math.min(natural, a.right - 16);
         left = a.right - w;
       } else {                                            // open below, starting at the bullet
-        w = Math.min(560, vw - 32);
+        w = Math.min(natural, vw - 32);
         left = Math.max(16, Math.min(a.left - 4, vw - w - 16));
       }
       box.style.width = w + 'px';
       box.style.left = (left + window.scrollX) + 'px';
+      fitFont();
       var h = box.offsetHeight;
       var top = side === 'left' ? a.bottom + 6 : a.bottom + 6;
       if (top + h > vh - 8 && a.top - h - 6 > 8) top = a.top - h - 6;
       box.style.top = (top + window.scrollY) + 'px';
     }
+    // One font size for every entry: the largest at which the longest line of ANY entry fits
+    // without wrapping. Only on very narrow screens (below MIN_FONT) do lines wrap, and then
+    // they hang under their value (see renderBib).
+    var MAX_FONT = 12, MIN_FONT = 8.5;
+    var longest = 0;
+    Object.keys(bib).forEach(function (k) {
+      String(bib[k]).trim().split('\n').forEach(function (l) { longest = Math.max(longest, l.length); });
+    });
+    function fitFont() {
+      pre.style.fontSize = '';
+      var cs = getComputedStyle(pre);
+      var inner = pre.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      var probe = document.createElement('span');
+      probe.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;font:inherit';
+      probe.textContent = 'M'.repeat(100);
+      pre.appendChild(probe);
+      var chPerPx = probe.getBoundingClientRect().width / 100 / parseFloat(cs.fontSize);  // char width per px of font
+      pre.removeChild(probe);
+      var size = Math.floor((inner - 2) / (longest * chPerPx) * 10) / 10;
+      pre.style.fontSize = Math.max(MIN_FONT, Math.min(MAX_FONT, size)) + 'px';
+    }
+    // one block per line; a wrapped field hangs under its value (after "= {") instead of
+    // falling back to the left edge
+    function renderBib(text) {
+      pre.textContent = '';
+      text.split('\n').forEach(function (line) {
+        var span = document.createElement('span');
+        span.className = 'bib-line';
+        var m = line.match(/^(\s*[\w-]+\s*=\s*[{"]?)/);
+        var a = line.match(/^(\s*(?:author|editor)\s*=\s*[{"]?)(.*)$/i);
+        if (a) {                                          // never split a name: wrap only between authors
+          span.appendChild(document.createTextNode(a[1]));
+          a[2].split(' and ').forEach(function (name, k, all) {
+            var n = document.createElement('span');
+            n.className = 'bib-name';
+            n.textContent = name + (k < all.length - 1 ? ' and' : '');
+            span.appendChild(n);
+            if (k < all.length - 1) span.appendChild(document.createTextNode(' '));
+          });
+        } else {
+          span.textContent = line || '\u00a0';
+        }
+        var indent = m ? m[1].length : (line.match(/^\s*/)[0].length + 2);
+        span.style.paddingLeft = indent + 'ch';
+        span.style.textIndent = -indent + 'ch';
+        pre.appendChild(span);
+      });
+    }
     function show(item, anchor, side) {
       clearTimeout(hideTimer);
       if (current === item && !box.hidden) return;
-      pre.textContent = item.text;
+      renderBib(item.text);
       copyBtn.textContent = 'Copy';
       box.hidden = false; current = item;
       placeNear(anchor, side);
@@ -141,7 +192,7 @@
     box.addEventListener('mouseleave', function () { if (canHover) hideSoon(); });
     copyBtn.addEventListener('click', function (e) {
       e.stopPropagation();
-      copyText(pre.textContent, function (ok) { copyBtn.textContent = ok ? 'Copied!' : 'Press ⌘C'; });
+      copyText(current ? current.text : '', function (ok) { copyBtn.textContent = ok ? 'Copied!' : 'Press ⌘C'; });
     });
     document.addEventListener('click', function (e) { if (!box.hidden && !box.contains(e.target)) hide(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });

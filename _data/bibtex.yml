@@ -21,7 +21,8 @@ yuksel2025recombination: |
   }
 keefer2025chinook: |
   @article{keefer2025chinook,
-    title   = {Assessing the role of juvenile life history diversity and adult translocation on cohort productivity in a {Chinook} salmon population},
+    title   = {Assessing the role of juvenile life history diversity and adult
+               translocation on cohort productivity in a {Chinook} salmon population},
     author  = {Keefer, Matthew L. and Yuksel, Mete K. and Caudill, Christopher C.},
     journal = {Fisheries},
     volume  = {51},

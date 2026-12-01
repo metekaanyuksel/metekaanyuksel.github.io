@@ -504,6 +504,11 @@ html.dark-mode .subscribe {
 @media (min-width: 1100px) {
 	.page-publications { max-width: 680px; margin-left: auto; margin-right: auto; }
 }
+// the publication list sits inset from both edges of the bird picture, so no line runs to its edge
+@media (min-width: 701px) {
+	.page-publications .post-content > ul,
+	.page-publications .post-content > p { margin-left: 1.25em; margin-right: 2.5em; }
+}
 
 /*
 *	Publications: "In the pipeline" note. Hidden until you hover (or tap) the bird's beak,
@@ -747,6 +752,8 @@ html.dark-mode .bib-dot { background: #9dbb62; &:hover, &:focus-visible { backgr
 		white-space: pre-wrap;
 		word-break: break-word;
 		border-radius: 4px;
+		.bib-line { display: block; }
+		.bib-name { white-space: nowrap; }
 		background: rgba(0, 0, 0, 0.04);
 	}
 }
