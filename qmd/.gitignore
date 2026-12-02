@@ -1,3 +1,5 @@
 /.quarto/
 *.md
 *_files/
+
+**/*.quarto_ipynb

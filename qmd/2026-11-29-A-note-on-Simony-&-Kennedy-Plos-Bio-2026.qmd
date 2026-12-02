@@ -101,6 +101,7 @@ The behavior of $P_{\text{emerge}}$ with respect to $\lambda$ and $T_P$ for prio
 #| out-width: "100%"
 #| dev.args: !expr list(bg = "transparent")
 #| out.extra: 'class="full-height-fig"'
+#| fig-cap: "**Figure 1.** Future emergence probability as a function of spillover rate (middle column) and historical association $T_P$ (right column), for two classes of prior on the emergence-given-spillover probability $\\phi$ (rows). Left column shows the prior density. In the right column, solid lines correspond to low spillover rate ($\\lambda = 10$) and dashed lines to high spillover rate ($\\lambda = 100{,}000$); the future window is fixed at $T_F = 1$. **Row 1:** Uniform$(\\phi_0, 1)$ prior with $\\phi_0 = 0.1$. **Row 2:** $p\\,\\delta_0(\\phi) + (1-p)\\,\\text{Beta}(2,5)$ prior with $p = 0.3$."
 
 phi <- seq(0.001, 0.999, length.out = 500)
 T_F <- 1
@@ -143,10 +144,10 @@ plot(phi, ifelse(phi >= phi0, 1 / (1 - phi0), 0), type = "l",
      xlab = "phi", ylab = "density")
 
 plot(lambda_seq, sapply(lambda_seq, P1, tp = 1), type = "l", log = "x",
-     ylim = c(0, 1), xlab = "spillover rate", ylab = "future emergence prob.")
+     ylim = c(0, 1), xlab = expression("spillover rate " * (lambda)), ylab = "future emergence prob.")
 
 plot(NA, xlim = range(T_P_seq), ylim = c(0, 1), log = "x",
-     xlab = "spillover novelty", ylab = "future emergence prob.")
+     xlab = expression("historical association " * (T[P])), ylab = "future emergence prob.")
 for (i in seq_along(lam_show))
   lines(T_P_seq, sapply(T_P_seq, P1, lam = lam_show[i]), lty = lty_show[i])
 legend("bottomleft", legend = c("low spillover rate", "high spillover rate"),
@@ -163,10 +164,10 @@ points(0, p * ymax, pch = 19)
 axis(4, at = seq(0, 1, 0.25) * ymax, labels = seq(0, 1, 0.25))
 
 plot(lambda_seq, sapply(lambda_seq, P2, tp = 1), type = "l", log = "x",
-     ylim = c(0, 1), xlab = "spillover rate", ylab = "future emergence prob.")
+     ylim = c(0, 1), xlab = expression("spillover rate " * (lambda)), ylab = "future emergence prob.")
 
 plot(NA, xlim = range(T_P_seq), ylim = c(0, 1), log = "x",
-     xlab = "spillover novelty", ylab = "future emergence prob.")
+     xlab = expression("historical association " * (T[P])), ylab = "future emergence prob.")
 for (i in seq_along(lam_show))
   lines(T_P_seq, sapply(T_P_seq, P2, lam = lam_show[i]), lty = lty_show[i])
 
