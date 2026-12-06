@@ -235,10 +235,10 @@ spillover rate (<span class="math inline"><em>λ</em> = 100, 000</span>);
 the future window is fixed at <span
 class="math inline"><em>T</em><sub><em>F</em></sub> = 1</span>.
 <strong>Row 1:</strong> Uniform<span
-class="math inline">(<em>ϕ</em><sub>0</sub>, 1)</span> prior with <span
+class="math inline">(<em>ϕ</em><sub>0</sub>,1)</span> prior with <span
 class="math inline"><em>ϕ</em><sub>0</sub> = 0.1</span>. <strong>Row
 2:</strong> <span
-class="math inline"><em>p</em> <em>δ</em><sub>0</sub>(<em>ϕ</em>) + (1 − <em>p</em>) Beta(2, 5)</span>
+class="math inline"><em>p</em> <em>δ</em><sub>0</sub>(<em>ϕ</em>) + (1−<em>p</em>) Beta(2,5)</span>
 prior with <span
 class="math inline"><em>p</em> = 0.3</span>.</figcaption>
 </figure>
@@ -248,14 +248,16 @@ kind (which include as a special case finite Beta mixtures) by writing
 the integrals in $P_{\text{emerge}}$ in terms of $u = \lambda \phi$.
 Since $h(u/\lambda) \to h(0) > 0$ as $\lambda \to \infty$, we have
 
-$$\begin{aligned}
+$$
+\begin{aligned}
 \lim_{\lambda \to \infty} P_{\text{emerge}}
 &= 1 - \lim_{\lambda \to \infty}
    \frac{\int_0^\lambda u^{a-1}\, h(u/\lambda)\, e^{-(T_P+T_F)u}\, du}
         {\int_0^\lambda u^{a-1}\, h(u/\lambda)\, e^{-T_P u}\, du} \\[6pt]
 &= 1 - \frac{h(0)\,\Gamma(a)\,(T_P+T_F)^{-a}}{h(0)\,\Gamma(a)\,T_P^{-a}} \\[6pt]
 &= 1 - \left( \frac{T_P}{T_P+T_F} \right)^{a}.
-\end{aligned}$$
+\end{aligned}
+$$
 
 Indeed, this is the limit which Simony & Kennedy get by using a finite
 Beta mixture prior. It is only limit among the three kinds of prior
@@ -352,30 +354,30 @@ I really enjoyed engaging with Simony and Kennedy (2026) and realized a
 couple things trying to generalize the main findings to any choice of
 prior:
 
-- **The result that $P_{\text{emerge}}$ does not depend on the spillover
-  rate $\lambda$ in the fast spillover limit holds for all kinds of
-  prior described above** on the emergence-given-spillover probability
-  $\phi$. Writing $P_{\text{emerge}}$ using Laplace transforms proved
-  useful for showing this.
+-   **The result that $P_{\text{emerge}}$ does not depend on the
+    spillover rate $\lambda$ in the fast spillover limit holds for all
+    kinds of prior described above** on the emergence-given-spillover
+    probability $\phi$. Writing $P_{\text{emerge}}$ using Laplace
+    transforms proved useful for showing this.
 
-- For the third class of priors, including those considered by Simony
-  and Kennedy, the posterior of $\phi$ is approximately Gamma in the
-  fast-spillover limit.
+-   For the third class of priors, including those considered by Simony
+    and Kennedy, the posterior of $\phi$ is approximately Gamma in the
+    fast-spillover limit.
 
-- **The result that $P_{\text{emerge}}$ is predicted by the spillover
-  novelty $T_P$ does NOT hold for all choices of prior.** In fact,
-  $P_{\text{emerge}}$ does not depend on the spillover rate *or* novelty
-  for a large class of priors (which either assert a pathogen will
-  emerge with probability at least $\phi_0 > 0$ or, with some
-  probability $p$, will never emerge).
+-   **The result that $P_{\text{emerge}}$ is predicted by the spillover
+    novelty $T_P$ does NOT hold for all choices of prior.** In fact,
+    $P_{\text{emerge}}$ does not depend on the spillover rate *or*
+    novelty for a large class of priors (which either assert a pathogen
+    will emerge with probability at least $\phi_0 > 0$ or, with some
+    probability $p$, will never emerge).
 
-- **The space of priors is too vast to draw confident conclusions from,
-  so mechanistic knowledge is probably the way forward.** Getting more
-  out of the Bayesian tools deployed by Simony and Kennedy, and more
-  recently by Lessler and Metcalf, will require priors built from
-  measurable features of pathogen and host biology and from the
-  processes that drive transmission within and between historical and
-  novel hosts.
+-   **The space of priors is too vast to draw confident conclusions
+    from, so mechanistic knowledge is probably the way forward.**
+    Getting more out of the Bayesian tools deployed by Simony and
+    Kennedy, and more recently by Lessler and Metcalf, will require
+    priors built from measurable features of pathogen and host biology
+    and from the processes that drive transmission within and between
+    historical and novel hosts.
 
 AI was used to assist in the coding, calculations, and improving the
 spelling and grammar of this post. I checked all generated content. Any
@@ -392,11 +394,15 @@ thoughts welcome!
 
 [^4]: This is because the finite Beta mixture
 
-    $$\pi(\phi) = \sum_j \frac{p_j}{B(a_j,b_j)} \phi^{a_j-1}(1-\phi)^{b_j-1}$$
+    $$
+    \pi(\phi) = \sum_j \frac{p_j}{B(a_j,b_j)} \phi^{a_j-1}(1-\phi)^{b_j-1}
+    $$
 
     can be written as $\phi^{a-1} h(\phi)$ when $a = \min_j a_j$ and
 
-    $$h(\phi) = \sum_j \frac{p_j}{B(a_j,b_j)} \phi^{a_j-a}(1-\phi)^{b_j-1}.$$
+    $$
+    h(\phi) = \sum_j \frac{p_j}{B(a_j,b_j)} \phi^{a_j-a}(1-\phi)^{b_j-1}.
+    $$
 
     It is straightforward to verify that $h$ is continuous on $[0,1)$
     and does not vanish at zero.
